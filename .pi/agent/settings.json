@@ -1,0 +1,28 @@
+{
+  "lastChangelogVersion": "1.8.0",
+  "theme": "light/dark",
+  "defaultProvider": "omlx",
+  "defaultModel": "Qwen4-35B-A3B-oQ4e-mtp:code",
+  "defaultTools": [
+    "read",
+    "bash",
+    "edit",
+    "write",
+    "grep",
+    "find",
+    "ls"
+  ],
+  "skills": [
+    "~/.claude/plugins/marketplaces/totally-tools/plugins/terminal-guru/skills",
+    "~/.claude/plugins/marketplaces/totally-tools/plugins/chronicle/skills",
+    "~/.claude/plugins/marketplaces/totally-tools/plugins/foundry/skills/skillsmith"
+  ],
+  "packages": [
+    "npm:pi-vimmode",
+    "npm:pi-verdict",
+    "npm:pi-subagents@0.87.0"
+  ],
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-subagents@0.87.0\",\"scope\":\"user\"}": "0.87.0"
+  }
+}

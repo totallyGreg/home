@@ -1,0 +1,52 @@
+# Local model tiers: which model backs each tier, with which settings.
+# Applied to oMLX and Pi by local-inference's scripts/apply_tiers.py
+# (--check shows drift). Measurements behind these choices: the skill's
+# references/tiers.md (derivation 19). Tracked with yadm.
+
+[models."Qwen4-35B-A3B-oQ4e-mtp"]
+label = "Qwen4-35B-A3B oQ4e+MTP"
+# trust_remote_code: Qwen 4 ships its own tokenizer/processor code.
+settings = { mtp_enabled = true, trust_remote_code = true, qwen4_ple_ssd_offload = false }
+
+# Sampling is Qwen 4's model card: non-thinking 0.7/0.8/20 + presence 1.5,
+# thinking 1.0/0.95/20 + presence 0.
+[tiers.fast]
+model = "Qwen4-35B-A3B-oQ4e-mtp"
+pi = true
+settings = { enable_thinking = false, max_context_window = 65536, max_tokens = 4096, temperature = 0.7, top_p = 0.8, top_k = 20, min_p = 0.0, presence_penalty = 1.5 }
+
+[tiers.code]
+model = "Qwen4-35B-A3B-oQ4e-mtp"
+pi = true
+settings = { enable_thinking = true, thinking_budget_enabled = true, thinking_budget_tokens = 4096, max_context_window = 131072, max_tokens = 16384, max_tool_result_tokens = 8192, temperature = 1.0, top_p = 0.95, top_k = 20, min_p = 0.0, presence_penalty = 0.0 }
+
+[tiers.deep]
+model = "Qwen4-35B-A3B-oQ4e-mtp"
+pi = true
+settings = { enable_thinking = true, thinking_budget_enabled = true, thinking_budget_tokens = 16384, max_context_window = 131072, max_tokens = 32768, temperature = 1.0, top_p = 0.95, top_k = 20, min_p = 0.0, presence_penalty = 0.0 }
+
+# decide.py finds this by its :decide suffix; --choices uses d3-flash instead.
+[tiers.decide]
+model = "Qwen4-35B-A3B-oQ4e-mtp"
+settings = { enable_thinking = false, max_context_window = 16384, max_tokens = 512, temperature = 0.0 }
+
+[launch]
+opus = "deep"
+sonnet = "code"
+haiku = "fast"
+pi_model = "Qwen4-35B-A3B-oQ4e-mtp"
+
+[pi]
+default = "code"
+
+# oMLX server settings, nested as in ~/.omlx/settings.json.
+[server.model]
+model_dirs = ["~/.omlx/models", "~/MLXModels", "~/.ollama/models", "~/Documents/LLMs"]
+model_fallback = false          # unknown model names must fail (tiers.md gotcha)
+
+[server.cache]
+hot_cache_only = true           # Splash gets no SSD cache with this on (derivation 18)
+gdn_ssd_split_enabled = false
+
+[server.integrations]
+markitdown_expose_model = true
