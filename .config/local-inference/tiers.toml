@@ -51,6 +51,13 @@ gdn_ssd_split_enabled = false
 [server.integrations]
 markitdown_expose_model = true
 
+# Mach5 serves Qwen 4 through Splash (Splash 1.8.0 + Inco's DFlash2 draft,
+# oMLX >= 0.8.6): ~1.5x decode, 23 GB vs 35 GB resident, thinking budgets held.
+# Splash has no structured output, so decide.py --schema/--chat fail here
+# (derivation 20). Needs the draft and the tokenizer-compat/ folder in place.
+[host.mach5.models."Qwen4-35B-A3B-oQ4e-mtp".settings]
+external_engine = "splash"
+
 # ds5: M2 Max, 32 GB. Qwen 4 streams its 12.8 GB per-layer-embedding table
 # from the SSD; oMLX may use up to 24 GB (the GPU cap there is 27 GB);
 # contexts are halved to keep the KV cache small.
