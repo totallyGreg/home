@@ -7,7 +7,28 @@
 // custom settings, run the `open default settings` command
 // from the command palette or from `Zed` application menu.
 {
+  "cli_default_open_behavior": "existing_window",
+  "diagnostics": {
+    "inline": {
+      "enabled": true
+    }
+  },
+  "document_symbols": "on",
+  "document_folding_ranges": "on",
+  "semantic_tokens": "combined",
+  "vim": {
+    "toggle_relative_line_numbers": true
+  },
+  "autosave": {
+    "after_delay": {
+      "milliseconds": 1000
+    }
+  },
+  "proxy": "",
   "project_panel": {
+    "diagnostic_badges": true,
+    "git_status_indicator": true,
+    "bold_folder_labels": true,
     "dock": "right"
   },
   "outline_panel": {
@@ -23,7 +44,7 @@
   "minimap": {
     "show": "auto"
   },
-  "relative_line_numbers": "disabled",
+  "relative_line_numbers": "enabled",
   "which_key": {
     "enabled": true
   },
@@ -145,6 +166,24 @@
     "show_other_hints": true
   },
   "language_models": {
+    "anthropic_compatible": {
+      "oMLX Anthropic": {
+        "api_url": "http://127.0.0.1:8000",
+        "available_models": [
+          {
+            "name": "Qwen3.6-35B-A3B-4bit",
+            "max_tokens": 200000,
+            "max_output_tokens": 32000,
+            "extra_beta_headers": [],
+            "capabilities": {
+              "tools": true,
+              "images": false,
+              "prompt_caching": false
+            }
+          }
+        ]
+      }
+    },
     "lmstudio": {
       "api_url": "http://10.0.0.5:1234/api/v0"
     },
@@ -255,8 +294,8 @@
       "default": "allow"
     },
     "default_model": {
-      "provider": "ollama",
-      "model": "qwen3:8b"
+      "provider": "oMLX Anthropic",
+      "model": "Qwen3.6-35B-A3B-4bit"
     },
     "commit_message_model": {
       "provider": "anthropic",
