@@ -1,3 +1,5 @@
+[tools]
+node = "22"
 # Global mise configuration
 # Gateway/cluster-specific env vars live in project profile files:
 #   .mise.portcullis.toml  (MISE_ENV=portcullis)
