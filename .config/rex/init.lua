@@ -41,3 +41,13 @@ end
 
 -- tmux-style copy mode (prefix [)
 rex.bind("ctrl+a>[", "pane.copy_mode.enter")
+
+-- tmux parity (tmux.conf prefix bindings)
+rex.bind("ctrl+a>]", "pane.paste")
+rex.bind("ctrl+a>z", "pane.zoom")
+rex.bind("ctrl+a>=", "pane.balance")
+rex.bind("ctrl+a>shift+,", "client.tab.move.backward")
+rex.bind("ctrl+a>shift+.", "client.tab.move.forward")
+rex.bind("ctrl+a>shift+t", "pane.copy_id")
+rex.bind("ctrl+a>/", "client.palette.toggle")
+rex.bind("ctrl+a>shift+f", "client.find.open")
