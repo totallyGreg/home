@@ -5,7 +5,18 @@ return {
     "mrjones2014/smart-splits.nvim",
     -- Not lazy: tmux reads the @pane-is-vim option this sets on load.
     lazy = false,
-    opts = {},
+    opts = {
+      move = {
+        -- At nvim's edge, hand off to the neighbouring Rex pane; outside Rex, keep the default wrap.
+        at_edge = function(ctx)
+          if vim.env.REX_BLOCK then
+            vim.system({ "rex", "focus", ctx.direction })
+          else
+            ctx.wrap()
+          end
+        end,
+      },
+    },
   },
   {
     "folke/snacks.nvim",

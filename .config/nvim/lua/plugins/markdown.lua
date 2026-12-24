@@ -15,20 +15,48 @@ return {
   -- Markdown rendering (headings, code blocks, tables, checkboxes, bullets, etc.)
   -- Replaces the deprecated 'ui' option from obsidian.nvim v3.x
   {
-    "blackhat-7/vellum.nvim",
-    ft = "markdown",
+    "folke/snacks.nvim",
     keys = {
-      { "<leader>ms", "<cmd>Vellum<cr>", ft = "markdown", desc = "Markdown Split Preview " },
       {
-        "<leader>mz",
+        "<leader>ms",
         function()
-          require("vellum").zoom()
+          -- mdd (brew mddog) renders the file on disk and reloads on save
+          local file = vim.api.nvim_buf_get_name(0)
+          if not vim.uv.fs_stat(file) then
+            return vim.notify("Save the file before previewing it", vim.log.levels.WARN)
+          end
+          local dir = vim.fs.dirname(file)
+          local block = vim.env.REX_BLOCK
+          if block then
+            vim.system({
+              "rex",
+              "split",
+              "-b",
+              block,
+              "--split=right",
+              "--focus=false",
+              "--label",
+              "review:" .. vim.fs.basename(file),
+              "-c",
+              dir,
+              "--",
+              "mdd",
+              file,
+            }, {}, function(res)
+              if res.code ~= 0 then
+                vim.schedule(function()
+                  vim.notify("rex split failed: " .. res.stderr, vim.log.levels.ERROR)
+                end)
+              end
+            end)
+          else
+            Snacks.terminal.open({ "mdd", file }, { cwd = dir, win = { position = "right" } })
+          end
         end,
         ft = "markdown",
-        desc = "Markdown zoom image",
+        desc = "Markdown Split Preview ",
       },
     },
-    opts = {},
   },
 
   {
