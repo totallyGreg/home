@@ -44,21 +44,11 @@ path=(
 if (hash brew >/dev/null 2>&1); then
   export HOMEBREW_PREFIX=$(brew --prefix)
   export HOMEBREW_CASK_OPTS="--appdir=~/Applications --fontdir=~/Library/Fonts"
-  # Need for the tmux-exec plugin to kubectl
-  export GNU_GETOPT_PREFIX="$(brew --prefix gnu-getopt)"
 fi
-
-prepend_to_path() {
-  [[ -d "$1" ]] && path=("$1" $path)
-}
-
-# ASDF
-export ASDF_DATA_DIR="${HOME}/.asdf"
-prepend_to_path "$ASDF_DATA_DIR/shims"
 
 [[ -d $ZDOTDIR ]] || echo Error: ZDOTDIR=${(q)ZDOTDIR} does not exist. >&2
 
-[[ -f $ZDOTDIR/conf.d/claude ]] && source $ZDOTDIR/conf.d/claude.zsh
+[[ -f $ZDOTDIR/conf.d/claude.zsh ]] && source $ZDOTDIR/conf.d/claude.zsh
 
-export CARGO_HOME="$HOME/.cargo/env"
-[[ -f $CARGO_HOME ]] && . $CARGO_HOME
+export CARGO_HOME="$HOME/.cargo"
+[[ -f $CARGO_HOME/env ]] && . $CARGO_HOME/env
