@@ -195,7 +195,7 @@ return {
 
     dependencies = {
       "nvim-lua/plenary.nvim",
-      "nvim-telescope/telescope.nvim",
+      "folke/snacks.nvim",
       "nvim-treesitter",
     },
     keys = {
@@ -238,7 +238,7 @@ return {
       },
 
       picker = {
-        name = "telescope.nvim",
+        name = "snacks.picker",
         mappings = {
           new = "<C-x>",
           insert_link = "<C-l>",
