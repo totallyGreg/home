@@ -14,7 +14,7 @@ vim.keymap.set("n", "<C-u>", "<C-u>zz")
 vim.keymap.set("n", "n", "nzzzv")
 vim.keymap.set("n", "N", "Nzzzv")
 
--- Navigate/resize across nvim splits (incl. terminals) and tmux panes; see plugins/smart-splits.lua
+-- Navigate/resize across nvim splits (incl. terminals) and Rex panes; see plugins/smart-splits.lua
 local ss = require("smart-splits")
 vim.keymap.set({ "n", "t" }, "<C-h>", ss.move_cursor_left, { desc = "Go to Left Window/Pane" })
 vim.keymap.set({ "n", "t" }, "<C-j>", ss.move_cursor_down, { desc = "Go to Lower Window/Pane" })
