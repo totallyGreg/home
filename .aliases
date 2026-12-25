@@ -89,6 +89,12 @@ alias viewCert='openssl x509 -noout -issuer -subject -dates -hash'
 ## Parse istio-bug-report crs
 alias crd_parser="python ~/Work/solo-cop/tools/crd_parser/crd_parser.py "
 
+## Claude attache-persona
+alias attache='claude --agent attache:attache'
+
+## Pi Agent Harness
+alias pi-attache='pi --append-system-prompt ~/.pi/agent/attache-persona.md'
+
 ## Talos
 alias -g tctl=talosctl
 
