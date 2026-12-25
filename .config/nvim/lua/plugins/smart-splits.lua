@@ -1,21 +1,16 @@
 return {
   {
-    -- Seamless C-h/j/k/l navigation and M-h/j/k/l resizing across nvim splits and tmux panes.
+    -- Seamless C-h/j/k/l navigation and M-h/j/k/l resizing across nvim splits and Rex panes.
     -- Keymaps live in config/keymaps.lua so they win over LazyVim's <A-j>/<A-k> move-line defaults.
     "mrjones2014/smart-splits.nvim",
-    -- Not lazy: tmux reads the @pane-is-vim option this sets on load.
+    -- Not lazy: config/keymaps.lua requires it at startup anyway.
     lazy = false,
+    -- smart-splits v3 ships no multiplexer support; the backend drives Rex through its CLI.
+    dependencies = {
+      { "rawnly/smart-splits-backend-rex", commit = "66b483d6b04adddc0dc6341adb81396c64e8f1d5" },
+    },
     opts = {
-      move = {
-        -- At nvim's edge, hand off to the neighbouring Rex pane; outside Rex, keep the default wrap.
-        at_edge = function(ctx)
-          if vim.env.REX_BLOCK then
-            vim.system({ "rex", "focus", ctx.direction })
-          else
-            ctx.wrap()
-          end
-        end,
-      },
+      mux = { backend = "smart-splits-backend-rex" },
     },
   },
   {
@@ -24,7 +19,7 @@ return {
       terminal = {
         win = {
           -- LazyVim's terminal nav keys only move within nvim; drop them so the global
-          -- smart-splits terminal-mode maps can continue into tmux panes.
+          -- smart-splits terminal-mode maps can continue into Rex panes.
           keys = { nav_h = false, nav_j = false, nav_k = false, nav_l = false },
         },
       },
