@@ -48,6 +48,7 @@ rex:
   review_panes:
     viewer: mdd # prose markdown
     data_viewer: "nvim -R" # YAML, TOML, front-matter-heavy files: mdd shows nested values empty
+    diff_viewer: "nvim -R -d <current> <proposed>" # a proposed change: side by side, never a .diff file
     label: "review:<file>"
     prefer_over_task: true # a doc reviewable now opens in a pane; a Your Review task only when it can wait
 
