@@ -58,6 +58,14 @@ markitdown_expose_model = true
 [host.mach5.models."Qwen4-35B-A3B-oQ4e-mtp".settings]
 external_engine = "splash"
 
+# A Splash model keeps the context window of the tier that loaded it, for every
+# tier, so all four need the same one (code and deep already have 131072).
+[host.mach5.tiers.fast.settings]
+max_context_window = 131072
+
+[host.mach5.tiers.decide.settings]
+max_context_window = 131072
+
 # ds5: M2 Max, 32 GB. Qwen 4 streams its 12.8 GB per-layer-embedding table
 # from the SSD; oMLX may use up to 24 GB (the GPU cap there is 27 GB);
 # contexts are halved to keep the KV cache small.
