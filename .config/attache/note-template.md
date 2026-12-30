@@ -8,14 +8,14 @@ sections:
     hint: what is true when it's done, one or two lines
   - name: Done when
     required: always
-    hint: checkable criteria; bullets when more than one
+    hint: checkable criteria, each saying how it is checked; bullets when more than one
   - name: Not in scope
     required: when-useful
     hint: what this deliberately leaves out
-  - name: State
+  - name: Now
     required: always
     hint: dated facts now; at most about 3 lines of history; rewrite in place
-  - name: Next action
+  - name: Next
     required: always
     hint: the one concrete next move; a review links what to look at
   - name: Response
@@ -27,9 +27,6 @@ sections:
   - name: Then
     required: when-useful
     hint: the step after, and whose move it is
-  - name: Verify
-    required: always
-    hint: how to check it, by running something
   - name: Tracker
     required: when-useful
     hint: project notes only; github:owner/repo or another tracker
@@ -47,7 +44,7 @@ sections:
 
 - Short lines. Bullets for lists. One idea per section.
 - Every link is `[Name](url)`, never a bare URL; files as `file:///` named after the file.
-- Rewrite a section in place when things change; never append a second State or dated lines at the bottom.
+- Rewrite a section in place when things change; never append a second Now or dated lines at the bottom.
 - With a spec elsewhere (an issue, a design doc), each section is one line and links it.
 - Order lives in a sequential container, never in a title.
 
@@ -64,14 +61,12 @@ sections:
 Outcome: builders edit through the editor-dev recipes when an LSP exists, and use sed only for trivial cases.
 
 Done when:
-- the brief template in orchestration.md says so
+- the brief template in orchestration.md says so, and the next builder brief contains it
 - the attache agent mentions it
 
-State: 2026-12-24: merged as [PR #324](https://github.com/totallyGreg/claude-mp/pull/324).
+Now: 2026-12-24: merged as [PR #324](https://github.com/totallyGreg/claude-mp/pull/324).
 
-Next action: none; complete.
-
-Verify: the next builder brief contains it.
+Next: none; complete.
 
 Source: [Coordinate agents over Rex…](omnifocus:///project/lOwn9rE1n_n)
 ```
