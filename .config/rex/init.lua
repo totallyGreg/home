@@ -37,6 +37,8 @@ for key, direction in pairs({ h = "left", j = "down", k = "up", l = "right" }) d
     { key = "ctrl+" .. key, action = "pane.focus", args = { direction = direction } })
   rex.bind("alt+" .. key, "vim_aware",
     { key = "alt+" .. key, action = "pane.resize", args = { direction = direction } })
+  rex.bind("alt+shift+" .. key, "vim_aware",
+    { key = "alt+shift+" .. key, action = "pane.move", args = { direction = direction } })
 end
 
 -- tmux-style copy mode (prefix [)
